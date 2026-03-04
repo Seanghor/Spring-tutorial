@@ -32,7 +32,7 @@ public class SoftwareEngineerController {
     // Create
     @PostMapping("/insert")
     public void addSoftwareEngineer(@RequestBody SoftwareEngineer softwareEngineer){
-        softwareEngineerService.insetSoftwareEngineer(softwareEngineer);
+        softwareEngineerService.insertSoftwareEngineer(softwareEngineer);
     }
 
 
@@ -40,5 +40,20 @@ public class SoftwareEngineerController {
     @GetMapping("{id}")
     public SoftwareEngineer getSoftwareEngineerByID(@PathVariable Integer id){
         return softwareEngineerService.findSoftwareEngineerById(id);
+    }
+
+    // Update
+    @PutMapping("{id}")
+    public void updateSoftwareEngineer(
+            @PathVariable Integer id,
+            @RequestBody SoftwareEngineer softwareEngineer
+    ){
+        softwareEngineerService.updateSoftwareEngineer(id, softwareEngineer);
+    }
+
+    // Delete
+    @DeleteMapping("{id}")
+    public void deleteSoftwareEngineer(@PathVariable Integer id){
+        softwareEngineerService.deleteSoftwareEngineer(id);
     }
 }
